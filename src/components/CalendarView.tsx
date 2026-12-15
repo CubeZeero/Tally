@@ -10,6 +10,7 @@ export type CalEvent = {
   name: string;
   color: string;
   icon: string | null;
+  iconColor: string | null;
   image: string | null;
   amount: string; // formatted in the subscription's own currency
   convertedNum: number | null; // amount in main currency, or null if unknown
@@ -104,7 +105,7 @@ export function CalendarView({
               <div className="mt-1 space-y-1">
                 {events.slice(0, 3).map((e, i) => (
                   <div key={i} className="flex items-center gap-1.5 min-w-0">
-                    <SubIcon icon={e.icon} image={e.image} color={e.color} size={14} />
+                    <SubIcon icon={e.icon} iconColor={e.iconColor} image={e.image} color={e.color} size={14} />
                     <span className="text-[11px] truncate">{e.name}</span>
                   </div>
                 ))}
@@ -142,7 +143,7 @@ export function CalendarView({
                   key={i}
                   className="flex items-center gap-4 bg-[color:var(--color-paper)] px-4 py-3"
                 >
-                  <SubIcon icon={e.icon} image={e.image} color={e.color} />
+                  <SubIcon icon={e.icon} iconColor={e.iconColor} image={e.image} color={e.color} />
                   <span className="text-sm font-medium truncate">{e.name}</span>
                   <span className="ml-auto text-sm tabular-nums text-right">
                     {e.amount}

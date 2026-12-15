@@ -24,7 +24,7 @@ function readRecords(format: "csv" | "json", content: string): unknown[] | null 
 function normalizeRecord(record: unknown, csv: boolean): unknown {
   if (typeof record !== "object" || !record || Array.isArray(record)) return record;
   const row = { ...record } as Record<string, unknown>;
-  for (const field of ["currency", "nextBillDate", "trialEndDate", "category", "paymentMethod", "url", "icon"]) {
+  for (const field of ["currency", "nextBillDate", "trialEndDate", "category", "paymentMethod", "url", "icon", "iconColor"]) {
     if (row[field] === "") row[field] = null;
   }
   for (const field of ["startDate", "cycle", "cycleCount", "color", "active"]) {

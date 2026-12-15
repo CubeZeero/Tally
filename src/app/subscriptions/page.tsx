@@ -32,6 +32,7 @@ export default async function SubscriptionsPage({
     cost: s.cost,
     currency: s.currency,
     icon: s.icon,
+    iconColor: s.iconColor,
     image: s.image,
     cycle: s.cycle,
     cycleCount: s.cycleCount,

@@ -79,6 +79,7 @@ function parseSubscription(formData: FormData) {
     name,
     cost: Number.isFinite(cost) ? cost : 0,
     currency: String(formData.get("currency") ?? "").trim() || null,
+    iconColor: String(formData.get("iconColor") ?? "").match(/^#[0-9a-f]{6}$/i)?.[0] ?? null,
     icon: String(formData.get("icon") ?? "").trim().toLowerCase() || null,
     image: (() => {
       const v = String(formData.get("image") ?? "").trim();

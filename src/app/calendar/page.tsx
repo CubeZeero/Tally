@@ -70,6 +70,7 @@ export default async function CalendarPage({
         name: s.name,
         color: s.color,
         icon: s.icon,
+        iconColor: s.iconColor,
         image: s.image,
         amount: formatMoney(s.cost, own),
         convertedNum: converted,

@@ -36,6 +36,7 @@ export function SubscriptionDialog({
   const [pending, start] = useTransition();
   const [color, setColor] = useState(sub?.color ?? SWATCHES[0]);
   const [icon, setIcon] = useState(sub?.icon ?? "");
+  const [iconColor, setIconColor] = useState(sub?.iconColor ?? "");
   const [image, setImage] = useState(sub?.image ?? "");
 
   const todayISO = (sub ? new Date(sub.startDate) : new Date())
@@ -53,6 +54,7 @@ export function SubscriptionDialog({
     const fd = new FormData(e.currentTarget);
     fd.set("color", color);
     fd.set("icon", icon);
+    fd.set("iconColor", icon && !image ? iconColor : "");
     fd.set("image", image);
     start(async () => {
       if (sub) {
@@ -99,7 +101,12 @@ export function SubscriptionDialog({
           <IconPicker
             icon={icon}
             image={image}
-            onIcon={setIcon}
+            iconColor={iconColor}
+            onIconColor={setIconColor}
+            onIcon={(slug) => {
+              setIcon(slug);
+              if (slug !== icon) setIconColor("");
+            }}
             onImage={setImage}
           />
 

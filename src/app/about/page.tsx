@@ -22,6 +22,7 @@ const CREDITS: { name: string; license: string; url: string }[] = [
   { name: "Tailwind CSS", license: "MIT", url: "https://tailwindcss.com" },
   { name: "Phosphor Icons", license: "MIT", url: "https://phosphoricons.com" },
   { name: "Simple Icons", license: "CC0-1.0", url: "https://simpleicons.org" },
+  { name: "Dashboard Icons", license: "Apache-2.0", url: "https://github.com/homarr-labs/dashboard-icons" },
   { name: "jose", license: "MIT", url: "https://github.com/panva/jose" },
   { name: "bcryptjs", license: "MIT", url: "https://github.com/dcodeIO/bcrypt.js" },
   { name: "Nodemailer", license: "MIT", url: "https://nodemailer.com" },

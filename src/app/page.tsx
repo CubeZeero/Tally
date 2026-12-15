@@ -169,7 +169,7 @@ export default async function DashboardPage() {
                     key={s.id}
                     className="flex items-center gap-4 bg-[color:var(--color-paper-soft)] px-4 py-3"
                   >
-                    <SubIcon icon={s.icon} image={s.image} color={s.color} />
+                    <SubIcon icon={s.icon} iconColor={s.iconColor} image={s.image} color={s.color} />
                     <div className="min-w-0 flex-1">
                       <p className="text-sm font-medium truncate">{s.name}</p>
                       <p className="label label-soft truncate">

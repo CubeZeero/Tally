@@ -1,8 +1,8 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useLang } from "../LangProvider";
-import { SubIcon } from "../SubIcon";
+import { BrandIcon, SubIcon } from "../SubIcon";
 
 async function fileToDataUrl(file: File): Promise<string> {
   const dataUrl = await new Promise<string>((resolve, reject) => {
@@ -32,40 +32,54 @@ async function fileToDataUrl(file: File): Promise<string> {
 
 export function IconPicker({
   icon,
+  iconColor,
+  onIconColor,
   image,
   onIcon,
   onImage,
 }: {
   icon: string;
+  iconColor: string;
+  onIconColor: (color: string) => void;
   image: string;
   onIcon: (slug: string) => void;
   onImage: (dataUrl: string) => void;
 }) {
   const { t } = useLang();
   const [query, setQuery] = useState("");
+  const [source, setSource] = useState("all");
   const [results, setResults] = useState<
-    { slug: string; title: string; hex: string }[]
-  >([]);
-  const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+    { slug: string; title: string; source: string }[] | null
+  >(null);
+  const [failed, setFailed] = useState<string[]>([]);
 
   useEffect(() => {
-    if (timer.current) clearTimeout(timer.current);
-    if (!query.trim()) {
-      setResults([]);
-      return;
-    }
-    timer.current = setTimeout(async () => {
+    setResults(null);
+    setFailed([]);
+    if (!query.trim()) return;
+    const controller = new AbortController();
+    const timer = setTimeout(async () => {
       try {
-        const res = await fetch(`/api/icons?q=${encodeURIComponent(query)}`);
-        setResults(await res.json());
+        const params = new URLSearchParams({ q: query, source });
+        const res = await fetch(`/api/icons?${params}`, { signal: controller.signal });
+        if (!res.ok) throw new Error();
+        const items = await res.json();
+        if (!controller.signal.aborted) setResults(items);
       } catch {
-        setResults([]);
+        if (!controller.signal.aborted) setFailed(["search"]);
       }
     }, 200);
     return () => {
-      if (timer.current) clearTimeout(timer.current);
+      clearTimeout(timer);
+      controller.abort();
     };
-  }, [query]);
+  }, [query, source]);
+
+  const sources = [
+    ["all", t("dlg.iconAll")],
+    ["simple", "Simple Icons"],
+    ["dashboard", "Dashboard Icons"],
+  ];
 
   return (
     <div>
@@ -75,10 +89,11 @@ export function IconPicker({
           className="inline-flex items-center justify-center shrink-0 rounded-md border border-[color:var(--color-line)]"
           style={{ width: 38, height: 38 }}
         >
-          <SubIcon icon={icon || null} image={image || null} color="#999" size={22} />
+          <SubIcon icon={icon || null} iconColor={iconColor} image={image || null} color="#999" size={22} />
         </span>
         <input
-          className="field flex-1"
+          className="field flex-1 min-w-0"
+          aria-label={t("dlg.icon")}
           placeholder={t("dlg.iconSearch")}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
@@ -98,31 +113,80 @@ export function IconPicker({
         )}
       </div>
 
-      {results.length > 0 && (
-        <div className="mt-2 flex flex-wrap gap-2 max-h-28 overflow-y-auto">
-          {results.map((r) => (
-            <button
-              key={r.slug}
-              type="button"
-              title={r.title}
-              onClick={() => {
-                onIcon(r.slug);
-                onImage("");
-                setQuery("");
-                setResults([]);
-              }}
-              className="inline-flex items-center justify-center rounded-md border border-[color:var(--color-line)] hover:border-[color:var(--color-ink)]"
-              style={{ width: 36, height: 36 }}
-            >
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={`/api/icon/${encodeURIComponent(r.slug)}`}
-                alt={r.title}
-                width={22}
-                height={22}
-              />
-            </button>
-          ))}
+      {icon && !image && !query.trim() && (
+        <div className="mt-2 flex items-center flex-wrap gap-2 text-xs">
+          <label className="inline-flex items-center gap-2 cursor-pointer">
+            {t("dlg.iconColor")}
+            <input
+              type="color"
+              className="w-8 h-8 cursor-pointer"
+              value={iconColor || "#ff7a00"}
+              onChange={e => onIconColor(e.target.value)}
+            />
+          </label>
+          <button
+            type="button"
+            className="border rounded-full px-2 py-1 border-[color:var(--color-line)] aria-pressed:border-[color:var(--color-accent)]"
+            aria-pressed={!iconColor}
+            onClick={() => onIconColor("")}
+          >
+            {t("dlg.iconOriginal")}
+          </button>
+          <button
+            type="button"
+            className="border rounded-full px-2 py-1 border-[color:var(--color-line)] aria-pressed:border-[color:var(--color-accent)]"
+            aria-pressed={!!iconColor}
+            onClick={() => onIconColor(iconColor || "#ff7a00")}
+          >
+            {iconColor || t("dlg.iconMono")}
+          </button>
+        </div>
+      )}
+
+      {query.trim() && (
+        <div className="mt-2">
+          <div className="flex flex-wrap gap-1">
+            {sources.map(([id, label]) => (
+              <button
+                key={id}
+                type="button"
+                aria-pressed={source === id}
+                onClick={() => setSource(id)}
+                className="rounded-full px-2 py-1 text-xs border border-transparent aria-pressed:border-[color:var(--color-accent)] aria-pressed:bg-[color:var(--color-paper-soft)]"
+              >
+                {label}
+              </button>
+            ))}
+          </div>
+          <div className="grid grid-cols-3 sm:grid-cols-4 gap-2 mt-2 max-h-44 overflow-y-auto">
+            {results?.map((r) => (
+              <button
+                key={r.slug}
+                type="button"
+                disabled={failed.includes(r.slug)}
+                title={r.title}
+                onClick={() => {
+                  onIcon(r.slug);
+                  onImage("");
+                  setQuery("");
+                }}
+                className="flex flex-col items-center gap-1 min-w-0 rounded-md border border-[color:var(--color-line)] p-2 hover:border-[color:var(--color-accent)] disabled:opacity-50"
+              >
+                <BrandIcon
+                  slug={r.slug}
+                  size={24}
+                  onError={() => setFailed(prev => [...prev, r.slug])}
+                />
+                <span className="truncate max-w-full text-xs">{r.title}</span>
+                <span className="text-[10px] opacity-70">
+                  {r.source === "dashboard" ? "Dashboard" : "Simple"}
+                </span>
+              </button>
+            ))}
+          </div>
+          <p role="status" className="text-xs">
+            {failed.length ? t("dlg.iconError") : results?.length === 0 ? t("dlg.iconEmpty") : null}
+          </p>
         </div>
       )}
 
@@ -137,6 +201,7 @@ export function IconPicker({
             if (f) {
               const url = await fileToDataUrl(f);
               onImage(url);
+              setQuery("");
               onIcon("");
             }
           }}

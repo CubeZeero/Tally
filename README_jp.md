@@ -32,7 +32,7 @@ Docker で簡単に起動できます。
 - 自動 SQLite バックアップ（データボリューム内に保持）
 - **PWA** としてインストール可能（「ホーム画面に追加」、プッシュ通知なし）
 - アップデート通知 — 新しいバージョンが GitHub に出るとアプリ内バナーで知らせる
-- サービスアイコン（[simple-icons](https://www.npmjs.com/package/simple-icons)）や独自画像を設定
+- サービスアイコンは [Simple Icons](https://simpleicons.org/)・[Dashboard Icons](https://dashboardicons.com/)・独自画像から選択可能。両アイコン集とも好きな単色に変更できます。Dashboard Icons の画像は SVG を優先し、利用できない場合は WebP を使用します。画像は表示時に GitHub から取得し、Docker では `/data/dashboard-icons` にキャッシュします。
 - ユーザーごとの言語・テーマ（English / 日本語、ダーク / ライト）
 - カレンダー表示、統計（高額ランキング・円グラフ・折れ線）
 - カテゴリ・支払い方法を編集可能

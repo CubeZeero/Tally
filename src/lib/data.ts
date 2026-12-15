@@ -8,6 +8,7 @@ export const FIELDS = [
   "cost",
   "currency",
   "icon",
+  "iconColor",
   "cycle",
   "cycleCount",
   "startDate",
@@ -25,6 +26,7 @@ type SubLike = {
   cost: number;
   currency: string | null;
   icon: string | null;
+  iconColor: string | null;
   cycle: string;
   cycleCount: number;
   startDate: Date;
@@ -50,6 +52,7 @@ export function toPlain(subs: SubLike[]) {
     cost: s.cost,
     currency: s.currency ?? "",
     icon: s.icon ?? "",
+    iconColor: s.iconColor ?? "",
     cycle: s.cycle,
     cycleCount: s.cycleCount,
     startDate: ymd(s.startDate),
@@ -161,6 +164,7 @@ function normalize(obj: Record<string, unknown>) {
     cost,
     currency: str(obj.currency),
     icon: str(obj.icon)?.toLowerCase() ?? null,
+    iconColor: str(obj.iconColor)?.match(/^#[0-9a-f]{6}$/i)?.[0] ?? null,
     cycle,
     cycleCount,
     startDate: isNaN(startDate.getTime()) ? new Date() : startDate,

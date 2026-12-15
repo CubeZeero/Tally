@@ -5,6 +5,7 @@ export type Sub = {
   cost: number;
   currency: string | null;
   icon: string | null;
+  iconColor: string | null;
   image: string | null;
   cycle: string;
   cycleCount: number;

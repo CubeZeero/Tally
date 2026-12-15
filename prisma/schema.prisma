@@ -130,7 +130,8 @@ model Subscription {
   description   String?
   cost          Float
   currency      String? // null => use main currency
-  icon          String? // simple-icons slug, e.g. "netflix"
+  icon          String? // Simple Icons slug or dashboard:<slug>
+  iconColor     String? // optional #RRGGBB tint
   image         String? // custom icon as a data URL (overrides icon when set)
   cycle         String   @default("month") // day | week | month | year
   cycleCount    Int      @default(1) // every N units

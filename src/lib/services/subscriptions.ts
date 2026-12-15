@@ -40,6 +40,8 @@ export type SubscriptionView = {
   name: string;
   description: string | null;
   cost: number;
+  icon: string | null;
+  iconColor: string | null;
   currency: string; // effective currency (own, else main)
   monthlyCostMain: number | null; // null when the FX rate is unavailable
   yearlyCostMain: number | null;
@@ -65,6 +67,8 @@ function toView(s: Subscription, main: string, rates: Rates): SubscriptionView {
     name: s.name,
     description: s.description,
     cost: s.cost,
+    icon: s.icon,
+    iconColor: s.iconColor,
     currency: own,
     monthlyCostMain: inMain === null ? null : monthlyCost(inMain, cycle, s.cycleCount),
     yearlyCostMain: inMain === null ? null : yearlyCost(inMain, cycle, s.cycleCount),
@@ -269,6 +273,7 @@ export type SubscriptionWrite = {
   cost: number;
   currency: string | null;
   icon: string | null;
+  iconColor: string | null;
   image: string | null;
   cycle: Cycle;
   cycleCount: number;
@@ -288,6 +293,7 @@ export function subscriptionWriteDefaults(): Omit<SubscriptionWrite, "name" | "c
   return {
     currency: null,
     icon: null,
+    iconColor: null,
     image: null,
     cycle: "month",
     cycleCount: 1,
@@ -350,6 +356,7 @@ export async function duplicateSubscription(
       cost: s.cost,
       currency: s.currency,
       icon: s.icon,
+      iconColor: s.iconColor,
       image: s.image,
       cycle: s.cycle,
       cycleCount: s.cycleCount,

@@ -178,7 +178,7 @@ export default async function StatsPage() {
                     className="flex items-center gap-4 bg-[color:var(--color-paper-soft)] px-4 py-3"
                   >
                     <span className="label label-soft w-5">{i + 1}</span>
-                    <SubIcon icon={s.icon} image={s.image} color={s.color} />
+                    <SubIcon icon={s.icon} iconColor={s.iconColor} image={s.image} color={s.color} />
                     <span className="text-sm truncate">{s.name}</span>
                     <span className="ml-auto text-sm tabular-nums">
                       {formatMoney(monthly, main)}

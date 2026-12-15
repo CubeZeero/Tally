@@ -32,7 +32,7 @@ Access it from any web browser and run it with a single Docker command.
 - Automatic SQLite backups (kept in the data volume)
 - Installable as a **PWA** ("Add to Home Screen"; no push)
 - Update notification — an in-app banner when a newer version is released on GitHub
-- Service icons from [simple-icons](https://www.npmjs.com/package/simple-icons), or upload your own image
+- Service icons from [Simple Icons](https://simpleicons.org/) and [Dashboard Icons](https://dashboardicons.com/) (SVG preferred, WebP fallback, images fetched from GitHub on demand and cached in `/data/dashboard-icons` with Docker), with optional single-color tints, or upload your own image
 - Per-user language & theme — English / 日本語, dark / light
 - Calendar view, statistics (top costs, pie & line charts)
 - Editable categories & payment methods

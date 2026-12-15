@@ -5,7 +5,7 @@ import { ArrowSquareOut, DotsThreeVertical } from "@phosphor-icons/react/dist/ss
 import { deleteSubscription, duplicateSubscription, toggleSubscription } from "@/app/actions";
 import {
   type Cycle, type Rates, billingProgress, convert, daysUntil, nextSubscriptionBill, subscriptionBillingAnchor,
-  formatMoney, isInTrial, monthlyCost,
+  formatMoney, isInTrial, monthlyCost, yearlyCost,
 } from "@/lib/money";
 import { cycleLabel, fmtDate, relDays } from "@/lib/i18n";
 import { SubIcon } from "../SubIcon";
@@ -90,11 +90,23 @@ export function SubscriptionRow({
   const d = daysUntil(next);
   const progress = billingProgress(anchor, s.cycle as Cycle, s.cycleCount);
   const own = s.currency || mainCurrency;
-  const convertedMonthly = (() => {
-    const c = convert(s.cost, own, mainCurrency, rates);
-    if (c === null) return null;
-    return monthlyCost(c, s.cycle as Cycle, s.cycleCount);
-  })();
+  const converted = convert(s.cost, own, mainCurrency, rates);
+  const conversion = (
+    <p className="label label-soft mt-0.5 flex flex-wrap gap-x-3 tabular-nums">
+      {converted === null ? t("subs.rateMissing") : (
+        <>
+          <span className="whitespace-nowrap">
+            {t("subs.monthly")} {formatMoney(monthlyCost(converted, s.cycle as Cycle, s.cycleCount), mainCurrency)}
+          </span>
+          {own !== mainCurrency && (
+            <span className="whitespace-nowrap">
+              {t("subs.yearly")} {formatMoney(yearlyCost(converted, s.cycle as Cycle, s.cycleCount), mainCurrency)}
+            </span>
+          )}
+        </>
+      )}
+    </p>
+  );
   // Dim only the presentational cells when paused — NOT the whole row, because
   // opacity on the <li> creates a stacking context that would trap the action
   // menu behind the next row (making its items unclickable) and fade it.
@@ -102,7 +114,7 @@ export function SubscriptionRow({
 
   return (
     <li
-      className={`group relative grid grid-cols-[auto_1fr_auto] md:grid-cols-[auto_2fr_1fr_1fr_auto] items-center gap-4 px-6 md:px-12 py-4 border-b border-[color:var(--color-line)] transition-opacity ${
+      className={`group relative grid grid-cols-[auto_1fr_auto] md:grid-cols-[auto_2fr_1.6fr_1fr_auto] items-center gap-4 px-6 md:px-12 py-4 border-b border-[color:var(--color-line)] transition-opacity ${
         pending ? "opacity-50" : ""
       }`}
     >
@@ -117,7 +129,7 @@ export function SubscriptionRow({
       />
 
       <div className={dim}>
-        <SubIcon icon={s.icon} image={s.image} color={s.color} size={26} />
+        <SubIcon icon={s.icon} iconColor={s.iconColor} image={s.image} color={s.color} size={26} />
       </div>
 
       <div className={`min-w-0 ${dim}`}>
@@ -156,6 +168,7 @@ export function SubscriptionRow({
           <span> · {fmtDate(next, lang, { month: "short", day: "numeric" })}</span>
           <span> · {relDays(d, lang)}</span>
         </p>
+        {own !== mainCurrency && <div className="md:hidden">{conversion}</div>}
       </div>
 
       <div className={`hidden md:block text-sm ${dim}`}>
@@ -163,11 +176,7 @@ export function SubscriptionRow({
         <span className="label label-soft ml-1">
           /{cycleLabel(s.cycle, s.cycleCount, lang)}
         </span>
-        <p className="label label-soft mt-0.5">
-          {convertedMonthly !== null
-            ? `${t("subs.monthly")} ${formatMoney(convertedMonthly, mainCurrency)}`
-            : t("subs.rateMissing")}
-        </p>
+        {conversion}
       </div>
 
       <div className={`hidden md:block text-sm ${dim}`}>

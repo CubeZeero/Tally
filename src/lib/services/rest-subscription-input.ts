@@ -18,7 +18,8 @@ export const subscriptionInput = z.strictObject({
   cancelReminderDays: z.number().int().min(0).max(365).nullable().optional(),
   color: z.string().regex(/^#[0-9a-f]{6}$/i).optional(),
   active: z.boolean().optional(),
-  icon: z.string().regex(/^[a-z0-9]+$/).max(100).nullable().optional(),
+  iconColor: z.string().regex(/^#[0-9a-f]{6}$/i).nullable().optional(),
+  icon: z.string().regex(/^(?:[a-z0-9]+|dashboard:[a-z0-9_-]{1,90})$/).max(100).nullable().optional(),
 });
 
 const dateValue = date.transform((value) => new Date(value));

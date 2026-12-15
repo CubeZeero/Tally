@@ -7,6 +7,12 @@ icon: lucide/history
 Tally のリリース履歴です。各バージョンは
 [GitHub のタグ](https://github.com/CubeZeero/Tally/tags) に対応します。
 
+## v1.2.1 — 2026-12-15 { #v121 }
+
+- **サービスアイコン** — [Dashboard Icons](https://dashboardicons.com/) のフルカラーアイコンを 3,606 件追加しました。Simple Icons とまとめて検索でき、アイコン集ごとの絞り込みにも対応しました。SVG を優先し、利用できない場合は WebP を表示します。
+- **アイコン色の変更** — Dashboard Icons と Simple Icons の色をサブスクごとに好きな単色に変更できます。既存のアイコンは元の配色を維持します。
+- **外貨建てサブスクの一覧表示** — PC とスマホの両方で、元の請求額に加えてメイン通貨に換算した月額と年額を確認できます。
+
 ## v1.2.0 — 2026-11-24 { #v120 }
 
 ### 新機能

@@ -7,6 +7,12 @@ icon: lucide/history
 Release history for Tally. Each version corresponds to a
 [GitHub tag](https://github.com/CubeZeero/Tally/tags).
 
+## v1.2.1 — 2026-12-15 { #v121 }
+
+- **Service icons** — Added 3,606 full-color icons from [Dashboard Icons](https://dashboardicons.com/). Search both collections together or filter by Dashboard Icons or Simple Icons. Tally prefers SVG and falls back to WebP.
+- **Icon colors** — Keep the original colors or choose a single color per subscription for either collection. Existing icons retain their colors.
+- **Currency conversion** — On desktop and mobile, the subscription list now shows monthly and yearly costs in your main currency alongside the original price for subscriptions billed in another currency.
+
 ## v1.2.0 — 2026-11-24 { #v120 }
 
 ### New features

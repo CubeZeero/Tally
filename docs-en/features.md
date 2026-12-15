@@ -12,8 +12,7 @@ and the **yearly total**.
 
 - Cycles: day / week / month / year, every N cycles
 - Optionally override with an explicit **next payment date**
-- Choose a **service icon** from [simple-icons](https://simpleicons.org) (search
-  by name), or upload your own image
+- Search [Simple Icons](https://simpleicons.org/) and [Dashboard Icons](https://dashboardicons.com/) by name, filter by collection, or upload your own **service icon**.
 - Accent color, category, payment method, URL, and notes
 - Pause / resume without deleting
 - **Duplication** — copy a similar subscription in one tap
@@ -24,6 +23,12 @@ The list supports **search** (name / category / payment method), a **status
 filter** (all / active / paused / trial), and **sorting** (soonest payment
 date, monthly cost high-to-low / low-to-high, name). On mobile, per-row actions
 (pause, edit, duplicate, delete) are grouped into a **⋮ menu**.
+
+When an exchange rate is available, the list shows monthly and yearly costs in your main currency alongside the original price for subscriptions billed in another currency.
+
+After selecting an icon, use **Icon color** to apply a single color. Choose **Original** to restore its colors. Uploaded images are unaffected. Dashboard Icons use SVG when available and WebP otherwise.
+
+Icon searches run locally. The first time a Dashboard Icons preview appears, the server fetches the image from GitHub (`raw.githubusercontent.com`). Docker installations cache these images in `/data/dashboard-icons`.
 
 ## Free trial
 
